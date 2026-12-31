@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#030609">
+<meta name="description" content="一个可以点击绽放字符烟花的 ASCII 星空小玩具。">
+<title>STARFIELD // ASCII FIREWORKS</title>
+<style>
+:root{color-scheme:dark;--ink:#a8ffbd;--glow:rgba(111,255,157,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030609;color:var(--ink);font-family:Consolas,"Courier New",monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action: manipulation}
+.hud{position:fixed;inset:0;pointer-events:none;padding:clamp(16px,4vw,32px);display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 0 10px var(--glow)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.brand{font-size:clamp(12px,2.6vw,16px);letter-spacing:.2em;line-height:1.7}
+.brand small{display:block;font-size:10px;opacity:.55;letter-spacing:.16em}
+.status{font-size:10px;opacity:.65;text-align:right;line-height:1.8}
+.center{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);text-align:center;width:90%;opacity:.78;transition:opacity .4s}
+.center h1{font-size:clamp(23px,7vw,48px);font-weight:400;letter-spacing:.22em;margin:0 0 12px;text-shadow:0 0 22px var(--glow)}
+.center p{font-size:clamp(10px,2.6vw,13px);letter-spacing:.12em;line-height:1.8;margin:0;opacity:.7}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:auto}
+.hint{font-size:10px;line-height:1.8;opacity:.58;pointer-events:none}
+.controls{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;font-size:10px;letter-spacing:.12em;color:var(--ink);background:rgba(4,12,10,.72);border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);padding:10px 12px;border-radius:2px;cursor:pointer;backdrop-filter:blur(8px)}
+button:active{background:rgba(90,255,150,.2)}
+@media(max-width:430px){.bottom{align-items:flex-end}.hint{max-width:115px}.controls{max-width:210px}button{padding:9px 10px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="点击屏幕发射字符烟花"></canvas>
+<div class="hud">
+ <div class="top"><div class="brand">STARFIELD<small>ASCII FIREWORKS / 2027</small></div><div class="status" id="status">SYSTEM ONLINE<br>CLICK TO LAUNCH</div></div>
+ <div class="center" id="intro"><h1>星空之下</h1><p>点击任意位置，点亮一场字符烟花<br>MAKE A WISH · 2027</p></div>
+ <div class="bottom"><div class="hint">[ CLICK / TAP ] 发射烟花<br>[ SPACE ] 随机发射</div><div class="controls"><button id="auto">AUTO: OFF</button><button id="theme">COLOR: GREEN</button><button id="clear">CLEAR</button></div></div>
+</div>
+<script>
+(()=>{
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d'),intro=document.getElementById('intro'),status=document.getElementById('status');
+let w=0,h=0,dpr=1,stars=[],rockets=[],particles=[],auto=false,lastAuto=0,theme=0,quietTimer=0;
+const palettes=[['#a8ffbd','#67f7d2','#e5ff9a'],['#ffc77d','#ff9c68','#ffe6a6'],['#a9d7ff','#c5b8ff','#f4f5ff']];
+const rand=(a,b)=>Math.random()*(b-a)+a;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.floor(w*h/4300)},()=>({x:Math.random()*w,y:Math.random()*h,z:rand(.25,1),p:rand(0,6.28)}));}
+function burst(x,y,color){const count=Math.floor(rand(22,42));for(let i=0;i<count;i++){const a=Math.PI*2*i/count+rand(-.08,.08),speed=rand(1.1,3.7);particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:rand(38,70),max:70,char:['*','+','.','·','✦'][Math.floor(rand(0,5))],color:color||palettes[theme][Math.floor(rand(0,3))],size:rand(9,15)});} }
+function launch(x,y){const sx=rand(w*.18,w*.82),sy=h+10;rockets.push({x:sx,y:sy,tx:x,ty:y,v:rand(5.5,7.5),trail:[]});intro.style.opacity=0;clearTimeout(quietTimer);quietTimer=setTimeout(()=>{if(!rockets.length&&!particles.length)intro.style.opacity=.78},5000);}
+function frame(t){ctx.clearRect(0,0,w,h);ctx.fillStyle='#030609';ctx.fillRect(0,0,w,h);
+ for(const s of stars){s.p+=.018;ctx.globalAlpha=.22+.55*(.5+.5*Math.sin(s.p));ctx.fillStyle=palettes[theme][0];ctx.font=(8+s.z*5)+'px monospace';ctx.fillText(s.z>.7?'·':'.',s.x,s.y);}ctx.globalAlpha=1;
+ if(auto&&t-lastAuto>1050){launch(rand(w*.15,w*.85),rand(h*.15,h*.58));lastAuto=t;}
+ for(let i=rockets.length-1;i>=0;i--){const r=rockets[i],dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy);r.x+=dx/dist*r.v;r.y+=dy/dist*r.v;r.trail.push([r.x,r.y]);if(r.trail.length>7)r.trail.shift();ctx.fillStyle=palettes[theme][0];ctx.font='12px monospace';for(const p of r.trail)ctx.fillText('.',p[0],p[1]);ctx.fillText('*',r.x,r.y);if(dist<r.v+3){burst(r.tx,r.ty);rockets.splice(i,1);}}
+ for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.018;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.font=p.size+'px monospace';ctx.fillText(p.char,p.x,p.y);if(p.life<=0)particles.splice(i,1);}ctx.globalAlpha=1;
+ status.innerHTML='SYSTEM ONLINE<br>'+String(rockets.length+particles.length).padStart(3,'0')+' PARTICLES';requestAnimationFrame(frame);}
+canvas.addEventListener('pointerdown',e=>launch(e.clientX,e.clientY));
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();launch(rand(w*.2,w*.8),rand(h*.18,h*.6));}});
+document.getElementById('auto').onclick=()=>{auto=!auto;document.getElementById('auto').textContent='AUTO: '+(auto?'ON':'OFF');};
+document.getElementById('theme').onclick=()=>{theme=(theme+1)%palettes.length;document.getElementById('theme').textContent='COLOR: '+['GREEN','AMBER','ICE'][theme];};
+document.getElementById('clear').onclick=()=>{rockets=[];particles=[];};
+addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
