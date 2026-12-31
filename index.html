@@ -3,173 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#030609">
-<meta name="description" content="STARFIELD — 在字符构成的夜空里，亲手点亮一场烟花。">
-<title>STARFIELD // A LITTLE UNIVERSE</title>
+<meta name="theme-color" content="#050914">
+<meta name="description" content="STARFIELD — 在深空里点亮一场只属于你的字符烟花。">
+<title>STARFIELD · 深空烟花</title>
 <style>
-:root{color-scheme:dark;--ink:#b4f5c5;--dim:#668e75;--line:rgba(180,245,197,.38);--glow:rgba(111,255,157,.22);--glass:rgba(5,13,10,.76)}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030609;color:var(--ink);font-family:Consolas,"Courier New",monospace}
-body{min-height:100svh}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(180,245,197,.08) 4px,transparent 5px);mix-blend-mode:screen}
-.hud{position:fixed;inset:0;padding:calc(18px + env(safe-area-inset-top)) clamp(16px,4vw,34px) calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;text-shadow:0 0 12px var(--glow)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.brand{font-size:clamp(13px,2.8vw,17px);letter-spacing:.24em;line-height:1.7}
-.brand small{display:block;color:var(--dim);font-size:10px;letter-spacing:.17em}
-.status{font-size:10px;color:var(--dim);text-align:right;line-height:1.8;letter-spacing:.1em}
-.center{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);width:min(90%,520px);text-align:center;opacity:.88;transition:opacity .7s,transform .7s;pointer-events:none}
-.center.hide{opacity:0;transform:translate(-50%,-46%)}
-.center h1{font-family:serif;font-weight:400;font-size:clamp(32px,8vw,54px);letter-spacing:.28em;margin:0 0 15px  .28em;text-shadow:0 0 26px var(--glow)}
-.center p{font-size:clamp(11px,2.8vw,14px);letter-spacing:.16em;line-height:2;margin:0;color:var(--dim)}
-.center .sub{font-size:10px;letter-spacing:.25em;margin-top:12px;opacity:.75}
-.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;pointer-events:auto}
-.hint{font-size:10px;line-height:2;color:var(--dim);letter-spacing:.06em;pointer-events:none}
-.controls{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:min(68%,440px)}
-button{font:inherit;font-size:10px;letter-spacing:.12em;color:var(--ink);background:var(--glass);border:1px solid var(--line);padding:11px 12px;min-height:40px;border-radius:2px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,border-color .2s,transform .15s}
-button:active{background:rgba(90,255,150,.18);transform:scale(.97)}
-button[aria-pressed=true]{background:rgba(90,255,150,.12);border-color:var(--ink)}
-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.credit{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:9px;letter-spacing:.18em;color:var(--dim);opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
-.credit.show{opacity:.55}
-@media(max-width:520px){
- .hud{padding-left:18px;padding-right:18px}
- .bottom{align-items:flex-end}
- .hint{max-width:112px;font-size:9px}
- .controls{max-width:calc(100% - 122px);gap:6px}
- button{padding:9px 10px;min-height:38px;font-size:9px}
- .status{font-size:9px}
- .credit{bottom:calc(112px + env(safe-area-inset-bottom))}
-}
-@media(max-height:570px){.center{top:45%}.center h1{font-size:30px}.hint{display:none}.controls{max-width:100%}.bottom{justify-content:center}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+:root{color-scheme:dark;--ink:#eaf4ff;--muted:#8da4bf;--line:rgba(169,203,255,.17);--glass:rgba(7,15,31,.64);--accent:#9de8ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030711;color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body{touch-action:pan-y}.universe{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 105%,#13264b 0,transparent 48%),radial-gradient(ellipse at 18% 24%,rgba(35,72,121,.28),transparent 36%),radial-gradient(ellipse at 83% 38%,rgba(77,35,105,.2),transparent 34%),linear-gradient(160deg,#030711,#071022 58%,#050916)}
+.universe:before,.universe:after{content:"";position:absolute;inset:-20%;pointer-events:none;filter:blur(34px);opacity:.4;transform:rotate(-18deg);background:radial-gradient(ellipse at 34% 48%,rgba(34,118,164,.2),transparent 25%),radial-gradient(ellipse at 66% 53%,rgba(114,66,154,.18),transparent 28%)}
+.universe:after{opacity:.23;transform:rotate(24deg) scale(1.1);background:radial-gradient(ellipse at 55% 50%,rgba(51,125,174,.24),transparent 32%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,6,15,.35),transparent 24%,transparent 70%,rgba(2,6,15,.72))}
+.top{position:absolute;top:0;left:0;right:0;padding:clamp(20px,4vw,42px) clamp(20px,5vw,64px);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand{letter-spacing:.32em;font-size:11px;color:#b8d5ef;font-weight:650}.brand b{color:#fff;font-weight:750}.edition{margin-top:9px;color:#7189a8;font-size:10px;letter-spacing:.2em}
+.status{font-size:10px;letter-spacing:.18em;color:#8ba5c3;display:flex;align-items:center;gap:9px}.dot{width:6px;height:6px;border-radius:50%;background:#8de8d0;box-shadow:0 0 12px #8de8d0;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #8de8d0}}
+.center-copy{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);text-align:center;width:min(90%,620px);pointer-events:none;text-shadow:0 2px 24px #071326}
+.eyebrow{font-size:10px;letter-spacing:.42em;color:#9bb8d7;margin-bottom:18px}.center-copy h1{font-size:clamp(36px,8vw,76px);font-weight:300;letter-spacing:.22em;margin:0 0 15px;padding-left:.22em;background:linear-gradient(110deg,#e9f8ff,#a4c9ec 48%,#d7baff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.center-copy p{font-size:12px;letter-spacing:.18em;color:#829ab8;margin:0}.hint{margin-top:34px!important;font-size:10px!important;letter-spacing:.12em!important;color:#647e9e!important}
+.quote{position:absolute;left:50%;bottom:160px;transform:translateX(-50%);width:90%;text-align:center;color:rgba(202,224,250,.82);font-size:12px;letter-spacing:.16em;opacity:0;transition:opacity 1s;text-shadow:0 0 20px #5ba9dd;pointer-events:none}.quote.show{opacity:1}
+.panel{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(600px,calc(100% - 28px));padding:12px 14px 13px;border:1px solid var(--line);border-radius:20px;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 18px 70px rgba(0,0,0,.32)}
+.panel-top{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px}.panel-label{font-size:9px;letter-spacing:.24em;color:#8199b7}.panel-tip{font-size:9px;color:#637d9d}
+.controls{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr 1fr;gap:7px}
+button{appearance:none;border:1px solid rgba(169,203,255,.16);background:rgba(137,174,218,.07);color:#b9cce2;border-radius:12px;min-height:43px;padding:8px 5px;font:inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
+button:active{transform:scale(.96)}button.active{background:rgba(119,195,232,.16);border-color:rgba(157,232,255,.48);color:#e9f9ff}
+button .ico{font-size:15px;line-height:1}button .txt{font-size:9px;letter-spacing:.08em}
+.bottom-note{text-align:center;color:#526985;font-size:8px;letter-spacing:.2em;margin-top:10px}
+@media(max-width:430px){.top{padding:19px 18px}.status{font-size:8px}.center-copy{top:40%}.center-copy h1{letter-spacing:.13em;padding-left:.13em}.center-copy p{font-size:10px}.hint{margin-top:24px!important}.quote{bottom:157px;font-size:10px}.panel{padding:10px 9px 11px;border-radius:17px}.controls{gap:5px}button{min-height:42px;border-radius:10px}.panel-tip{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-label="字符星空。点击任意位置发射烟花。"></canvas>
-<div class="hud">
- <header class="top">
-  <div class="brand">STARFIELD<small>A LITTLE UNIVERSE / 2027</small></div>
-  <div class="status" id="status" aria-live="polite">SYSTEM ONLINE<br>WAITING FOR A WISH</div>
- </header>
- <main class="center" id="intro">
-  <h1>星空之下</h1>
-  <p>在这里，亲手点亮一场烟花</p>
-  <div class="sub">TAP ANYWHERE · MAKE A WISH</div>
- </main>
- <footer class="bottom">
-  <div class="hint">[ TAP ] 发射烟花<br>[ HOLD ] 连续绽放<br>[ SPACE ] 随机发射</div>
-  <div class="controls">
-   <button id="auto" aria-pressed="false">AUTO: OFF</button>
-   <button id="style" aria-label="切换烟花形状">FORM: RANDOM</button>
-   <button id="theme" aria-label="切换颜色主题">COLOR: GREEN</button>
-   <button id="sound" aria-pressed="false">SOUND: OFF</button>
-   <button id="clear">CLEAR</button>
-  </div>
- </footer>
-</div>
-<div class="credit" id="credit">THE NIGHT IS YOURS</div>
+<div class="universe"></div><canvas id="sky" aria-label="互动字符星空与烟花"></canvas><div class="vignette"></div>
+<header class="top"><div><div class="brand"><b>STARFIELD</b> / LITTLE UNIVERSE</div><div class="edition">A QUIET PLACE IN THE COSMOS · 2027</div></div><div class="status"><i class="dot"></i><span>THE UNIVERSE IS YOURS</span></div></header>
+<main class="center-copy"><div class="eyebrow">✦ &nbsp; MAKE A WISH &nbsp; ✦</div><h1>星空之下</h1><p>每一次点击，都是一颗愿望升空</p><p class="hint">点击任意位置点亮烟花 · 长按连续绽放</p></main>
+<div class="quote" id="quote"></div>
+<section class="panel" aria-label="烟花控制面板"><div class="panel-top"><span class="panel-label">FLIGHT CONTROL / 01</span><span class="panel-tip">SPACE · LAUNCH &nbsp; / &nbsp; DOUBLE TAP · SUPER NOVA</span></div>
+<div class="controls">
+<button id="auto"><span class="ico">✧</span><span class="txt">自动</span></button>
+<button id="shape"><span class="ico">◎</span><span class="txt">形态：随机</span></button>
+<button id="color"><span class="ico">◈</span><span class="txt">色彩：极光</span></button>
+<button id="sound"><span class="ico">♫</span><span class="txt">声音：关</span></button>
+<button id="clear"><span class="ico">⌁</span><span class="txt">清空</span></button>
+</div><div class="bottom-note">WISHES TRAVEL FURTHER THAN LIGHT</div></section>
 <script>
 (()=>{
 'use strict';
-const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d',{alpha:false});
-const $=id=>document.getElementById(id);
-const intro=$('intro'),status=$('status');
-const palettes=[
- {name:'GREEN',c:['#b4f5c5','#73e6ad','#e8ffc1','#69cfc0']},
- {name:'AMBER',c:['#ffd49a','#ffab72','#fff0b0','#e88d68']},
- {name:'ICE',c:['#c4e5ff','#aebaff','#f4f5ff','#79d9e8']},
- {name:'VIOLET',c:['#e0c5ff','#bd9bff','#ffe0f3','#a6baff']},
- {name:'ROSE',c:['#ffc4cf','#ff91a9','#ffe6bd','#e6a7df']}
-];
-const forms=['RANDOM','PEONY','RING','WILLOW','HEART'];
-let w=0,h=0,dpr=1,stars=[],rockets=[],particles=[],theme=0,form=0,auto=false,sound=false,lastAuto=0,lastFrame=0,holdTimer=0,holding=false,firstLaunch=false,audioCtx=null;
-const rand=(a,b)=>Math.random()*(b-a)+a, pick=a=>a[Math.floor(Math.random()*a.length)];
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function resize(){
- dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
- canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
- const count=Math.min(230,Math.max(55,Math.floor(w*h/3900)));
- stars=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,z:rand(.2,1),phase:rand(0,6.28),speed:rand(.006,.022),glyph:pick(['.','·','+',' '])}));
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d'),quote=document.getElementById('quote');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,stars=[],particles=[],meteors=[],last=0,auto=false,autoTimer=0,soundOn=false,audio=null,holdTimer=null,lastTap=0,frame=0;
+const palettes=[{name:'极光',c:['#9de8ff','#b8a6ff','#8fffd0','#f4d8ff']},{name:'琥珀',c:['#ffe0a1','#ffad78','#fff1c7','#e9a66f']},{name:'冰川',c:['#e5f7ff','#8bd5ff','#b7caff','#ffffff']},{name:'玫瑰',c:['#ffc2dc','#ff8fab','#f8d7ff','#ffd6ad']},{name:'翡翠',c:['#a8ffd9','#70e6c1','#d4ff9f','#b2e8ff']}];
+const shapes=['随机','牡丹','星环','垂柳','爱心','瀑布'];let palette=0,shape=0;
+const wishes=['愿你所想，皆有回响','愿平凡的日子也闪闪发光','去更远的地方，见更亮的星','愿每一次出发都有意义','慢一点也没关系，星星会等你'];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.floor(W*H/3900)},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random(),phase:Math.random()*6.28,char:['·','.', '✦','+'][Math.floor(Math.random()*4)]}));}
+addEventListener('resize',resize,{passive:true});resize();
+function tone(freq,duration,volume){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(80,freq*.45),audio.currentTime+duration);g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);}catch(e){}}
+function burst(x,y,kind){const colors=palettes[palette].c,n=kind==='super'?190:kind==='waterfall'?115:105,base=Math.random()*Math.PI*2;for(let i=0;i<n;i++){let a=base+i/n*Math.PI*2,speed=kind==='super'?2+Math.random()*7:1.2+Math.random()*5.1,vx=Math.cos(a)*speed,vy=Math.sin(a)*speed;let type=shape===0?Math.floor(Math.random()*5):shape-1;if(kind==='waterfall'||type===4){vy=Math.random()*-2+1;vx=(Math.random()-.5)*5;speed=1+Math.random()*4;}if(type===1){const ring=2.7+Math.random()*.5;vx=Math.cos(a)*ring;vy=Math.sin(a)*ring;}if(type===2){vx*=.48;vy=Math.abs(vy)*1.35;}if(type===3){const t=i/n*Math.PI*2;vx=Math.sin(t)*Math.abs(Math.sin(t))*5;vy=-Math.cos(t)*Math.abs(Math.cos(t))*5;}particles.push({x,y,vx,vy,life:kind==='super'?100+Math.random()*45:75+Math.random()*65,max:150,size:Math.random()*2.1+.6,color:colors[Math.floor(Math.random()*colors.length)],char:['*','+','×','✦','·'][Math.floor(Math.random()*5)],gravity:type===2?.045:.025,drag:.985,twinkle:Math.random()});}
+if(kind==='super'||Math.random()<.23){quote.textContent=wishes[Math.floor(Math.random()*wishes.length)];quote.classList.add('show');clearTimeout(quote._timer);quote._timer=setTimeout(()=>quote.classList.remove('show'),2600);}
+tone(180+Math.random()*100,1.1,.035);
 }
-function wish(x,y){
- if(!firstLaunch){firstLaunch=true;intro.classList.add('hide');$('credit').classList.add('show');}
- const sx=rand(w*.18,w*.82),sy=h+12;
- rockets.push({x:sx,y:sy,tx:x,ty:y,v:rand(5.8,8),trail:[],color:pick(palettes[theme].c)});
- if(rockets.length>8)rockets.shift();
-}
-function shapePoints(type,count){
- const pts=[];
- for(let i=0;i<count;i++){
-  const a=Math.PI*2*i/count, jitter=rand(.88,1.12);let radius=1;
-  if(type==='WILLOW')radius=rand(.28,1.18);
-  if(type==='HEART'){
-   const xx=16*Math.pow(Math.sin(a),3),yy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
-   const scale=.052;pts.push({x:xx*scale*jitter,y:yy*scale*jitter});continue;
-  }
-  if(type==='RING')radius=1;
-  if(type==='PEONY')radius=rand(.78,1.12);
-  pts.push({x:Math.cos(a)*radius*jitter,y:Math.sin(a)*radius*jitter});
- }
- return pts;
-}
-function burst(x,y,color){
- let type=forms[form];if(type==='RANDOM')type=pick(forms.slice(1));
- const count=type==='HEART'?74:Math.floor(rand(54,88)),points=shapePoints(type,count),base=type==='WILLOW'?rand(2.2,3.4):rand(2.4,4.1);
- for(let i=0;i<count;i++){
-  const p=points[i],speed=base*(type==='HEART'?rand(.82,1.12):rand(.78,1.2));
-  particles.push({x,y,vx:p.x*speed,vy:p.y*speed,life:type==='WILLOW'?rand(75,115):rand(48,82),max:type==='WILLOW'?115:82,char:pick(type==='RING'?['o','O','·','+']:['*','+','x','·','✦']),color:Math.random()<.22?pick(palettes[theme].c):color,size:rand(9,14),gravity:type==='WILLOW'?.045:.018});
- }
- if(particles.length>1100)particles.splice(0,particles.length-1100);
- chirp();
-}
-function chirp(){
- if(!sound)return;
- try{
-  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==='suspended')audioCtx.resume();
-  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),now=audioCtx.currentTime;
-  osc.type='sine';osc.frequency.setValueAtTime(rand(430,680),now);osc.frequency.exponentialRampToValueAtTime(rand(180,260),now+.22);
-  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+.28);
-  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.3);
- }catch(e){}
-}
-function frame(t){
- const dt=Math.min(2,(t-lastFrame||16.67)/16.67);lastFrame=t;
- ctx.fillStyle='#030609';ctx.fillRect(0,0,w,h);
- const colors=palettes[theme].c;
- for(const s of stars){s.phase+=s.speed*dt;ctx.globalAlpha=.18+.55*(.5+.5*Math.sin(s.phase));ctx.fillStyle=colors[0];ctx.font=(8+s.z*5)+'px monospace';ctx.fillText(s.glyph,s.x,s.y);}
- ctx.globalAlpha=1;
- if(auto&&t-lastAuto>1250){wish(rand(w*.12,w*.88),rand(h*.14,h*.62));lastAuto=t;}
- for(let i=rockets.length-1;i>=0;i--){
-  const r=rockets[i],dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy)||1,step=Math.min(r.v*dt,dist);
-  r.x+=dx/dist*step;r.y+=dy/dist*step;r.trail.push([r.x,r.y]);if(r.trail.length>9)r.trail.shift();
-  ctx.fillStyle=r.color;ctx.font='12px monospace';for(let j=0;j<r.trail.length;j++){ctx.globalAlpha=(j+1)/r.trail.length*.45;ctx.fillText(j%2?'.':':',r.trail[j][0],r.trail[j][1]);}
-  ctx.globalAlpha=1;ctx.fillText('*',r.x,r.y);
-  if(dist<=r.v*dt+1){burst(r.tx,r.ty,r.color);rockets.splice(i,1);}
- }
- for(let i=particles.length-1;i>=0;i--){
-  const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.986,dt);p.vy=p.vy*Math.pow(.986,dt)+p.gravity*dt;p.life-=dt;
-  ctx.globalAlpha=Math.max(0,Math.min(1,p.life/p.max));ctx.fillStyle=p.color;ctx.font=p.size+'px monospace';ctx.fillText(p.char,p.x,p.y);
-  if(p.life<=0||p.y>h+35)particles.splice(i,1);
- }
- ctx.globalAlpha=1;
- status.innerHTML='SYSTEM ONLINE<br>'+String(rockets.length+particles.length).padStart(3,'0')+' PARTICLES';
- requestAnimationFrame(frame);
-}
-function launchAt(x,y){wish(Math.max(8,Math.min(w-8,x)),Math.max(35,Math.min(h-65,y)));}
-canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;holding=true;launchAt(e.clientX,e.clientY);clearInterval(holdTimer);holdTimer=setInterval(()=>{if(holding)launchAt(e.clientX+rand(-45,45),e.clientY+rand(-35,35));},430);});
-function stopHold(){holding=false;clearInterval(holdTimer);}
-addEventListener('pointerup',stopHold);addEventListener('pointercancel',stopHold);addEventListener('blur',stopHold);
-addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();launchAt(rand(w*.18,w*.82),rand(h*.16,h*.62));}});
-$('auto').onclick=()=>{auto=!auto;$('auto').textContent='AUTO: '+(auto?'ON':'OFF');$('auto').setAttribute('aria-pressed',String(auto));};
-$('style').onclick=()=>{form=(form+1)%forms.length;$('style').textContent='FORM: '+forms[form];};
-$('theme').onclick=()=>{theme=(theme+1)%palettes.length;$('theme').textContent='COLOR: '+palettes[theme].name;document.documentElement.style.setProperty('--ink',palettes[theme].c[0]);document.documentElement.style.setProperty('--dim',palettes[theme].c[1]);document.documentElement.style.setProperty('--line',palettes[theme].c[0]+'66');document.documentElement.style.setProperty('--glow',palettes[theme].c[0]+'35');};
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent='SOUND: '+(sound?'ON':'OFF');$('sound').setAttribute('aria-pressed',String(sound));if(sound)chirp();};
-$('clear').onclick=()=>{rockets.length=0;particles.length=0;};
-addEventListener('resize',resize,{passive:true});
-resize();if(reduceMotion){/* Keep interaction available while respecting reduced-motion preference. */}
-requestAnimationFrame(frame);
+function launch(x,y,kind){const sx=x,sy=H+10,dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy),steps=Math.max(10,Math.floor(dist/8));for(let i=0;i<steps;i++){const t=i/steps;particles.push({x:sx+dx*t,y:sy+dy*t,vx:0,vy:0,life:1,max:1,size:1.2,color:'#c9eaff',char:i%3?'·':'│',trail:true,targetX:x,targetY:y,delay:i});}setTimeout(()=>burst(x,y,kind||'normal'),Math.min(450,dist*.25));}
+function meteor(){meteors.push({x:Math.random()*W*.9+W*.05,y:Math.random()*H*.35,vx:-(3+Math.random()*5),vy:2+Math.random()*3,life:55+Math.random()*35});}
+function draw(){ctx.clearRect(0,0,W,H);frame++;
+for(const s of stars){const a=.25+.65*(.5+.5*Math.sin(frame*.018+s.phase));ctx.globalAlpha=a;ctx.fillStyle=s.z>.82?'#d8c8ff':'#b9d9f4';ctx.font=(7+s.z*8)+'px monospace';ctx.fillText(s.char,s.x,s.y);}
+ctx.globalAlpha=1;
+if(!reduced&&Math.random()<.012)meteor();
+for(let i=meteors.length-1;i>=0;i--){const m=meteors[i];m.x+=m.vx;m.y+=m.vy;m.life--;const g=ctx.createLinearGradient(m.x,m.y,m.x-m.vx*12,m.y-m.vy*12);g.addColorStop(0,'rgba(225,245,255,.9)');g.addColorStop(1,'rgba(130,175,255,0)');ctx.strokeStyle=g;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-m.vx*12,m.y-m.vy*12);ctx.stroke();if(m.life<=0||m.x<0)meteors.splice(i,1);}
+for(let i=particles.length-1;i>=0;i--){const p=particles[i];if(p.trail){p.delay--;if(p.delay<=0){p.trail=false;p.life=0;continue;}ctx.globalAlpha=.55;ctx.fillStyle=p.color;ctx.font='11px monospace';ctx.fillText(p.char,p.x,p.y);continue;}p.x+=p.vx;p.y+=p.vy;p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.life--;const alpha=Math.max(0,p.life/Math.max(1,p.max));ctx.globalAlpha=alpha*(.65+.35*Math.sin(frame*.2+p.twinkle*10));ctx.fillStyle=p.color;ctx.shadowBlur=9;ctx.shadowColor=p.color;ctx.font=(p.size+Math.random()*.35)+'px monospace';ctx.fillText(p.char,p.x,p.y);ctx.shadowBlur=0;if(p.life<=0||p.y>H+30)particles.splice(i,1);}
+ctx.globalAlpha=1;requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+function fire(x,y,kind){launch(x,y,kind);}
+canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;const now=Date.now();if(now-lastTap<320){fire(e.clientX,e.clientY,'super');lastTap=0;}else{lastTap=now;fire(e.clientX,e.clientY,'normal');}clearTimeout(holdTimer);holdTimer=setTimeout(()=>{holdTimer=setInterval(()=>fire(e.clientX+(Math.random()-.5)*90,e.clientY+(Math.random()-.5)*70,'normal'),360);},430);});
+function stopHold(){clearTimeout(holdTimer);clearInterval(holdTimer);holdTimer=null;}addEventListener('pointerup',stopHold);addEventListener('pointercancel',stopHold);addEventListener('blur',stopHold);
+document.getElementById('auto').onclick=e=>{auto=!auto;e.currentTarget.classList.toggle('active',auto);e.currentTarget.querySelector('.txt').textContent=auto?'自动：开':'自动';if(auto){autoTimer=setInterval(()=>fire(W*(.15+Math.random()*.7),H*(.18+Math.random()*.42),'normal'),850);}else clearInterval(autoTimer);};
+document.getElementById('shape').onclick=e=>{shape=(shape+1)%shapes.length;e.currentTarget.querySelector('.txt').textContent='形态：'+shapes[shape];};
+document.getElementById('color').onclick=e=>{palette=(palette+1)%palettes.length;e.currentTarget.querySelector('.txt').textContent='色彩：'+palettes[palette].name;};
+document.getElementById('sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.classList.toggle('active',soundOn);e.currentTarget.querySelector('.txt').textContent='声音：'+(soundOn?'开':'关');if(soundOn)tone(660,.25,.04);};
+document.getElementById('clear').onclick=()=>{particles.length=0;meteors.length=0;quote.classList.remove('show');};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();fire(W*(.2+Math.random()*.6),H*(.18+Math.random()*.42),'normal');}if(e.key==='Escape'){particles.length=0;meteors.length=0;}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHold();});
 })();
 </script>
 </body>
